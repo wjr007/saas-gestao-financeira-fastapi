@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saas-gestao-financeira-fastapi"
+version = "0.1.0"
+description = "SaaS de gestão financeira (catálogo, pedidos e pagamentos) — FastAPI + Clean Architecture + SDD"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.2",
+    "uvicorn[standard]==0.34.0",
+    "sqlalchemy==2.1.10",
+    "alembic==1.14.1",
+    "psycopg2-binary==2.9.10",
+    "httpx==0.28.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+# B008 é falso positivo para o padrão Depends() do FastAPI.
+ignore = ["B008"]
