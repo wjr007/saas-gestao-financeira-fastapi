@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: saas-gestao-financeira-fastapi
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn src.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      # Banco padrão do projeto (SQLite). No plano grátis do Render o disco
+      # é efêmero: os dados somem a cada redeploy/restart. Para dados
+      # persistentes, troque por um Postgres no Render e aponte DATABASE_URL.
+      - key: DATABASE_URL
+        value: sqlite:///./app.db
